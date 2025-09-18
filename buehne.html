@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Bühne – Stairville</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#ffffff; --fg:#0b0b0c; --muted:#6b7280; --line:#e5e7eb;
+      --shadow-sm:0 1px 3px rgba(0,0,0,.12);
+      --shadow-md:0 6px 20px rgba(0,0,0,.15);
+      --w:1180px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Inter","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);}
+    a{color:inherit;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--w);margin:0 auto;padding:0 16px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand img{height:38px;width:auto}
+    nav .tabs{display:flex;gap:16px;align-items:center}
+    nav .tab{border-radius:999px;padding:8px 14px;font-size:14px;background:none;border:none;cursor:pointer}
+    nav .tab:hover{background:#f5f5f5;text-decoration:none}
+
+    /* Mega Dropdown */
+    .mega{position:absolute;right:16px;top:60px;width:min(860px,calc(100% - 32px));border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow-md);display:none;z-index:999}
+    .mega.open{display:block}
+    .mega-inner{display:grid;grid-template-columns:220px 1fr}
+    .cat-col{border-right:1px solid var(--line);padding:14px}
+    .cat-btn{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px;margin-bottom:6px;font-size:14px;cursor:pointer}
+    .cat-btn:hover{background:#f7f7f7}
+    .cat-btn.active{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
+    .items-col{padding:14px;max-height:340px;overflow:auto}
+    .subitem{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-radius:10px;font-size:14px}
+    .subitem:hover{background:#f7f7f7;text-decoration:none}
+    .subitem small{color:var(--muted)}
+
+    /* Hero */
+    .hero{position:relative;margin:0 0 30px}
+    .hero .container{max-width:100%;padding:0}
+    .hero-card{position:relative;overflow:visible}
+    .hero-bg{position:absolute;inset:0;background:url('img/hero_b.webp') center/cover no-repeat}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,0) 40%, #ffffff 100%)}
+    .hero-content{position:relative;z-index:5;text-align:center;padding:80px 20px 80px;max-width:1180px;margin:0 auto}
+
+    /* Search */
+    .search-wrap{position:relative;max-width:760px;margin:0 auto 20px}
+    .searchbar{width:100%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.35);backdrop-filter:blur(12px) saturate(120%);color:#111;border-radius:999px;padding:14px 18px;font-size:16px;outline:none;box-shadow:var(--shadow-sm)}
+    .searchbar::placeholder{color:#333;opacity:.8}
+
+    /* Portal für Ergebnisse */
+    #search-portal{position:absolute;top:0;left:0;width:100%;z-index:9999;pointer-events:none}
+    .search-results{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-md);display:none;text-align:left;max-height:320px;overflow-y:auto;pointer-events:auto}
+    .search-results.open{display:block}
+    .sr-item{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:14px;cursor:pointer;color:#000}
+    .sr-item:hover{background:#f7f7f7}
+    .sr-tag{font-size:11px;color:#6b7280;margin-left:auto}
+    .sr-id{font-size:12px;color:var(--muted);margin-left:8px}
+
+    /* Kategorie Tile */
+    .hero-footer-rail{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:100%;max-width:var(--w);padding:0 16px;z-index:6;display:flex;justify-content:flex-start;box-sizing:border-box}
+    .glass-tab{display:inline-block;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:500;color:#000;background:rgba(255,255,255,.55);backdrop-filter:blur(12px) saturate(120%);border:1px solid rgba(255,255,255,.45);box-shadow:var(--shadow-sm)}
+
+    /* Content */
+    section.subcat{margin:16px 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);background:#fff}
+    section.subcat h2{margin:0 0 8px;font-size:18px}
+    section.subcat ul{list-style:none;margin:0;padding-left:16px}
+    section.subcat li{margin:4px 0}
+    section.subcat a{color:#0055cc}
+    section.subcat a:hover{text-decoration:underline}
+
+    /* Footer */
+    footer{margin-top:60px;padding:40px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body data-cat="buehne">
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="img/stairville.png" alt="Stairville Logo"></a>
+      <nav>
+        <div class="tabs">
+          <button id="tab-kategorie" class="tab" type="button">Kategorie</button>
+          <a href="index.html#about" class="tab">Über</a>
+          <a href="index.html#contact" class="tab">Kontakt</a>
+        </div>
+        <div id="mega" class="mega" aria-hidden="true">
+          <div class="mega-inner">
+            <div class="cat-col"><h6>Kategorien</h6><div id="cat-buttons"></div></div>
+            <div class="items-col"><h6 id="subs-head">Unterkategorien</h6><ul id="sub-list"></ul></div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="search-wrap" role="search">
+            <input id="search" class="searchbar" type="search" placeholder="Produkte, Kategorien, Unterkategorien suchen …" autocomplete="off" aria-label="Suche">
+          </div>
+        </div>
+        <div class="hero-footer-rail">
+          <div class="glass-tab" id="cat-title">Bühne</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="content"></div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Stairville
+  </footer>
+
+  <div id="search-portal"></div>
+
+  <script src="catalog.js"></script>
+  <script>
+    const qs=(s,e=document)=>e.querySelector(s), qsa=(s,e=document)=>[...e.querySelectorAll(s)];
+    const el=(t,a={},c=[])=>{const n=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==='class')n.className=v;else if(k==='html')n.innerHTML=v;else n.setAttribute(k,v);}c.forEach(ch=>n.append(typeof ch==='string'?document.createTextNode(ch):ch));return n;}
+    const goto=href=>location.href=href;
+    qs("#year").textContent=new Date().getFullYear();
+
+    /* Kategorie laden */
+    const catKey=document.body.getAttribute("data-cat");
+    const cat=catalog.categories[catKey];
+    if(!cat){qs("#content").innerHTML="<p>Kategorie nicht gefunden.</p>";throw new Error("Kategorie nicht gefunden:"+catKey);}
+    qs("#cat-title").textContent=cat.label;
+
+    const container=qs("#content");
+    for(const subKey in cat.subcategories){
+      const sub=cat.subcategories[subKey];
+      if(!sub.products||!sub.products.length) continue;
+      const block=el("section",{class:"subcat",id:"sub-"+sub.key});
+      block.append(el("h2",{},[sub.label]));
+      const ul=el("ul");
+      sub.products.forEach(p=>{
+        ul.append(el("li",{},[
+          el("a",{href:`produkt.html?slug=${p.slug}`},[p.name]),
+          p.id ? " #" + p.id : ""   // Artikelnummer anzeigen
+        ]));
+      });
+      block.append(ul);
+      container.append(block);
+    }
+
+    /* Suche via Portal */
+    const searchInput=qs('#search');const srBox=el('div',{id:'search-results',class:'search-results'});qs('#search-portal').appendChild(srBox);
+    function positionResults(){const rect=searchInput.getBoundingClientRect();srBox.style.top=rect.bottom+window.scrollY+"px";srBox.style.left=rect.left+window.scrollX+"px";srBox.style.width=rect.width+"px";}
+    function norm(s=''){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();}
+    function lev(a,b){if(a===b)return 0;const al=a.length,bl=b.length;if(!al)return bl;if(!bl)return al;const v0=new Array(bl+1),v1=new Array(bl+1);for(let i=0;i<=bl;i++)v0[i]=i;for(let i=0;i<al;i++){v1[0]=i+1;for(let j=0;j<bl;j++){const cost=a[i]===b[j]?0:1;v1[j+1]=Math.min(v1[j]+1,v0[j+1]+1,v0[j]+cost);}for(let j=0;j<=bl;j++)v0[j]=v1[j];}return v1[bl];}
+    const searchIndex=[];CategoryKeys.forEach(catKey=>{const cat=catalog.categories[catKey];searchIndex.push({type:'category',key:catKey,title:cat.label,ntitle:norm(cat.label)});Object.values(cat.subcategories).forEach(sc=>{searchIndex.push({type:'subcategory',key:sc.key,catKey,title:sc.label,ntitle:norm(sc.label)});(sc.products||[]).forEach(p=>{const idStr=String(p.id ?? '');const tokens=[p.name,idStr,...(p.features||[]),p.shortTagline||''].join(' ');searchIndex.push({type:'product',slug:p.slug,catKey,subKey:sc.key,title:p.name,id:idStr,ntitle:norm(p.name),ntokens:norm(tokens)});});});});
+    function score(q,it){if(it.ntitle.includes(q))return 0;if(it.ntokens&&it.ntokens.includes(q))return 1;const d=lev(it.ntitle,q);return d<=2?2+d:99;}
+    function renderResults(items){srBox.innerHTML='';if(!items.length){srBox.classList.remove('open');return;}items.forEach(it=>{const tag=it.type==='product'?'Produkt':it.type==='subcategory'?'Unterkategorie':'Kategorie';const row=el('div',{class:'sr-item'},[el('span',{},[it.title]),...(it.type==='product'&&it.id?[el('span',{class:'sr-id'},['#'+it.id])]:[]),el('span',{class:'sr-tag'},[tag])]);row.onclick=()=>{if(it.type==='product')goto('produkt.html?slug='+it.slug);else if(it.type==='subcategory')goto(it.catKey+'.html#sub-'+it.key);else goto(it.key+'.html');};srBox.append(row);});srBox.classList.add('open');positionResults();}
+    let tId=null;searchInput.addEventListener('input',()=>{clearTimeout(tId);tId=setTimeout(()=>{const q=norm(searchInput.value);if(!q){srBox.classList.remove('open');srBox.innerHTML='';return;}const res=[];for(const it of searchIndex){const s=score(q,it);if(s<99)res.push({...it,_s:s});}res.sort((a,b)=>a._s-b._s||a.title.localeCompare(b.title,'de'));renderResults(res.slice(0,10));},120);});
+    window.addEventListener('resize',positionResults);window.addEventListener('scroll',positionResults);
+    document.addEventListener('click',e=>{if(!searchInput.contains(e.target)&&!srBox.contains(e.target)){srBox.classList.remove('open');}});
+
+    /* Mega-Dropdown */
+    const mega=qs('#mega'),tabBtn=qs('#tab-kategorie'),catButtons=qs('#cat-buttons'),subList=qs('#sub-list');let activeCat=CategoryKeys[0];
+    function renderCats(){catButtons.innerHTML='';CategoryKeys.forEach(k=>{const cat=catalog.categories[k];const b=el('button',{class:'cat-btn'+(k===activeCat?' active':''),type:'button'},[cat.label]);b.onmouseenter=()=>{activeCat=k;renderSubs();qsa('.cat-btn',catButtons).forEach(bb=>bb.classList.remove('active'));b.classList.add('active');};b.onclick=()=>{goto(k+'.html');closeMega()};catButtons.appendChild(b);});}
+    function renderSubs(){const cat=catalog.categories[activeCat];subList.innerHTML='';Object.values(cat.subcategories).forEach(sc=>{subList.append(el('li',{},[el('a',{href:activeCat+'.html#sub-'+sc.key,class:'subitem'},[sc.label,el('small',{},[(sc.products||[]).length+' Artikel'])])]));});}
+    function openMega(){mega.classList.add('open');}function closeMega(){mega.classList.remove('open');}
+    tabBtn.onclick=()=>mega.classList.contains('open')?closeMega():openMega();
+    renderCats();renderSubs();
+  </script>
+</body>
+</html>

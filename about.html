@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Über uns – Stairville</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#ffffff; --fg:#0b0b0c; --muted:#6b7280; --line:#e5e7eb;
+      --shadow-sm:0 1px 3px rgba(0,0,0,.12);
+      --w:1180px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Inter","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);}
+    a{color:inherit;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--w);margin:0 auto;padding:0 16px}
+
+    /* Header identisch */
+    header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand img{height:38px;width:auto}
+    nav .tabs{display:flex;gap:16px;align-items:center}
+    nav .tab{border-radius:999px;padding:8px 14px;font-size:14px;background:none;border:none;cursor:pointer}
+    nav .tab:hover{background:#f5f5f5;text-decoration:none}
+
+    /* Content */
+    main{padding:40px 0}
+    main h1{font-size:32px;margin-bottom:20px}
+    main p{margin-bottom:16px;max-width:760px}
+    footer{margin-top:60px;padding:40px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="img/stairville.png" alt="Stairville Logo"></a>
+      <nav>
+        <div class="tabs">
+          <a href="index.html" class="tab">Startseite</a>
+         
+          <a href="index.html#contact" class="tab">Kontakt</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Über uns</h1>
+    <p>
+      Stairville steht seit vielen Jahren für innovative Licht- und Bühnentechnik. 
+      Unser Anspruch ist es, professionelle Produkte mit hoher Zuverlässigkeit 
+      und einem ausgezeichneten Preis-Leistungs-Verhältnis anzubieten.
+    </p>
+    <p>
+      Ob für Live-Events, Theater, Clubs oder Studios – unsere Lösungen werden weltweit eingesetzt. 
+      Wir entwickeln unser Sortiment kontinuierlich weiter, um den Ansprüchen moderner Bühnen- 
+      und Veranstaltungstechnik gerecht zu werden.
+    </p>
+    <p>
+      Unser Team besteht aus leidenschaftlichen Spezialisten, die selbst aus der Praxis kommen. 
+      Daher wissen wir genau, worauf es bei Licht- und Bühnentechnik ankommt.
+    </p>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Stairville
+  </footer>
+
+  <script>
+    document.querySelector("#year").textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
